@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.title }}</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .info { background: #f0f0f0; padding: 15px; margin-bottom: 20px; }
+        .form-group { margin: 10px 0; }
+        input { padding: 5px; width: 300px; }
+        button { padding: 8px 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>{{ course.title }}</h1>
+    <div class="info">
+        <p><strong>Категория:</strong> {{ course.category.name }}</p>
+        <p><strong>Преподаватель:</strong> {{ course.teacher.name }}</p>
+        <p><strong>Описание:</strong> {{ course.description }}</p>
+        <p><strong>Дата начала:</strong> {{ course.start_date }}</p>
+        <p><strong>Дата окончания:</strong> {{ course.end_date }}</p>
+        <p><strong>Мест:</strong> {{ enrollments_count }} / {{ course.max_students }}</p>
+        <p><strong>Свободно мест:</strong> {{ course.available_seats }}</p>
+    </div>
+
+    <h2>Записаться на курс</h2>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="{% if message.tags == 'success' %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if course.is_full %}
+        <p class="error"><strong>К сожалению, на этот курс больше нет мест.</strong></p>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}<br>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit">Отправить заявку</button>
+        </form>
+    {% endif %}
+
+    <p><a href="{% url 'courses:course_list' %}">← Назад к списку курсов</a></p>
+</body>
+</html>

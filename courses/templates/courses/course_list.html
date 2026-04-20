@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Список курсов</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .course { border: 1px solid #ccc; margin: 10px 0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Доступные курсы</h1>
+    {% for course in courses %}
+        <div class="course">
+            <h2><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h2>
+            <p><strong>Категория:</strong> {{ course.category.name }}</p>
+            <p><strong>Преподаватель:</strong> {{ course.teacher.name }}</p>
+            <p><strong>Даты:</strong> {{ course.start_date }} — {{ course.end_date }}</p>
+            <p><strong>Свободно мест:</strong> {{ course.available_seats }} из {{ course.max_students }}</p>
+        </div>
+    {% empty %}
+        <p>Пока нет доступных курсов.</p>
+    {% endfor %}
+</body>
+</html>
